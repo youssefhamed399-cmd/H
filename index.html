@@ -3,353 +3,444 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>الحمد لله على سلامتك ❤️</title>
+<title>الحمد لله على سلامتكِ ✦</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-
-  html,body{height:100%}
+  html,body{height:100%;overflow:hidden}
 
   body{
     font-family:'Tajawal',system-ui,sans-serif;
-    background:
-      radial-gradient(1100px 600px at 50% -15%, #7d2349 0%, transparent 62%),
-      radial-gradient(800px 500px at 8% 112%, #4a1230 0%, transparent 60%),
-      radial-gradient(800px 500px at 92% 112%, #4a1230 0%, transparent 60%),
-      linear-gradient(160deg,#1b0713,#2a0a1d 55%,#14050f);
+    background:linear-gradient(180deg,#050818 0%,#0a1130 32%,#131c4a 62%,#1e2557 82%,#2a1f4d 100%);
     color:#fff;
-    overflow:hidden;
     min-height:100dvh;
-  }
-
-  /* ====== قلوب متطايرة في الخلفية ====== */
-  .hearts-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-  .heart{
-    position:absolute;bottom:-60px;will-change:transform,opacity;
-    animation:floatUp linear forwards;
-  }
-  @keyframes floatUp{
-    0%{transform:translateY(0) rotate(0deg);opacity:0}
-    12%{opacity:.85}
-    85%{opacity:.55}
-    100%{transform:translateY(-115vh) rotate(320deg);opacity:0}
-  }
-
-  /* ====== شاشة المغلف ====== */
-  .scene{
-    position:absolute;top:50%;left:50%;
-    transform:translate(-50%,-50%);
-    text-align:center;z-index:3;
-    transition:opacity .7s ease, transform .7s ease;
-  }
-  .scene.hide{opacity:0;transform:translate(-50%,-50%) scale(.82);pointer-events:none}
-
-  .envelope{
     position:relative;
-    width:min(360px,82vw);
-    aspect-ratio:360/240;
-    margin:0 auto;
-    cursor:pointer;
-    perspective:1200px;
-    filter:drop-shadow(0 34px 55px rgba(0,0,0,.6));
-    animation:floaty 3.8s ease-in-out infinite;
-  }
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-
-  .env-back{
-    position:absolute;inset:0;border-radius:12px;
-    background:linear-gradient(180deg,#f8d7dc,#e6a9b2);
   }
 
-  .env-letter{
-    position:absolute;left:6%;right:6%;bottom:7%;height:86%;
-    border-radius:8px;
-    background:linear-gradient(180deg,#fffdfa,#fdeef1);
-    box-shadow:0 -8px 24px rgba(0,0,0,.18);
-    z-index:2;
-    transition:transform 1s cubic-bezier(.2,.85,.25,1);
-    display:grid;place-items:center;
-  }
-  .env-letter span{font-size:26px;opacity:.45}
+  /* ============ السماء ============ */
+  .sky{position:fixed;inset:0;overflow:hidden;z-index:0}
 
-  .env-front{
-    position:absolute;inset:0;z-index:3;border-radius:12px;
-    background:linear-gradient(180deg,#f2c0c6,#dd97a3);
-    clip-path:polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
+  /* توهج أفقي أسفل الشاشة */
+  .sky::after{
+    content:"";
+    position:absolute;left:50%;bottom:-30%;transform:translateX(-50%);
+    width:140vw;height:70vh;
+    background:radial-gradient(ellipse at center, rgba(124,92,255,.28) 0%, rgba(60,40,140,.14) 40%, transparent 72%);
+    pointer-events:none;
   }
 
-  .env-flap{
-    position:absolute;top:0;left:0;width:100%;height:52%;
-    background:linear-gradient(180deg,#f9d2d7,#e9adb6);
-    clip-path:polygon(0 0, 100% 0, 50% 100%);
-    transform-origin:top center;
-    z-index:4;
-    transition:transform .9s cubic-bezier(.4,0,.2,1), z-index 0s .45s;
+  /* النجوم */
+  .star{
+    position:absolute;background:#fff;border-radius:50%;
+    box-shadow:0 0 6px rgba(255,255,255,.9);
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.25;transform:scale(.85)}
+    50%{opacity:1;transform:scale(1.15)}
   }
 
-  .seal{
-    position:absolute;left:50%;top:46%;
-    width:56px;height:56px;margin:-28px 0 0 -28px;
+  /* القمر */
+  .moon{
+    position:absolute;
+    top:9vh;left:9vw;
+    width:min(150px,26vw);
+    aspect-ratio:1;
     border-radius:50%;
-    background:radial-gradient(circle at 34% 28%,#e75a76,#8c0f2c);
-    display:grid;place-items:center;font-size:20px;
-    z-index:6;
-    box-shadow:0 8px 18px rgba(0,0,0,.4), inset 0 0 0 3px rgba(255,255,255,.18);
-    transition:opacity .45s ease, transform .6s ease;
-  }
-
-  .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-  .envelope.open .env-letter{transform:translateY(-48%)}
-  .envelope.open .seal{opacity:0;transform:scale(.5)}
-
-  .hint{
-    margin-top:34px;
-    font-size:15px;
-    letter-spacing:.5px;
-    color:#f3cfd8;
-    opacity:.85;
-    animation:pulseHint 2.2s ease-in-out infinite;
-  }
-  @keyframes pulseHint{0%,100%{opacity:.5}50%{opacity:1}}
-
-  /* ====== بطاقة الرسالة ====== */
-  .letter-card{
-    position:absolute;top:50%;left:50%;
-    width:min(660px,90vw);
-    max-height:86dvh;
-    overflow-y:auto;
-    padding:46px clamp(20px,5vw,46px) 38px;
     background:
-      radial-gradient(circle at 50% -10%, #fff7f8 0%, transparent 62%),
-      linear-gradient(180deg,#fffdfb,#fcf0f2);
-    color:#43101f;
-    border-radius:20px;
-    text-align:center;
+      radial-gradient(circle at 32% 30%, #fffef7 0%, #f4ecd2 45%, #e2d4ad 100%);
     box-shadow:
-      0 40px 90px rgba(0,0,0,.62),
-      0 0 0 1px rgba(198,155,74,.45),
-      inset 0 0 0 8px rgba(255,255,255,.65),
-      inset 0 0 0 9px rgba(198,155,74,.28);
-    transform:translate(-50%,-50%) translateY(55px) scale(.94);
-    opacity:0;pointer-events:none;
-    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1);
-    z-index:5;
-    scrollbar-width:thin;
-    scrollbar-color:#dda7b4 transparent;
+      0 0 40px 8px rgba(255,246,214,.55),
+      0 0 120px 40px rgba(255,236,180,.18),
+      inset -14px -12px 26px rgba(160,140,90,.25);
+    animation:moonFloat 9s ease-in-out infinite;
   }
-  .letter-card::-webkit-scrollbar{width:6px}
-  .letter-card::-webkit-scrollbar-thumb{background:#dda7b4;border-radius:10px}
-  .letter-card.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+  .moon::before,.moon::after{
+    content:"";position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #d9c9a0, #c9b98e);
+    opacity:.55;
+  }
+  .moon::before{width:24%;height:24%;top:26%;left:22%}
+  .moon::after{width:15%;height:15%;top:58%;left:56%;opacity:.4}
+  @keyframes moonFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+  }
+
+  /* الشهاب */
+  .shooting{
+    position:absolute;
+    width:140px;height:2px;
+    background:linear-gradient(90deg, rgba(255,255,255,0), #fff 55%, #fff);
+    border-radius:2px;
+    box-shadow:0 0 12px rgba(255,255,255,.9);
+    opacity:0;
+    animation:shoot 1.4s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes shoot{
+    0%{opacity:0;transform:translate(0,0) rotate(28deg) scaleX(.2)}
+    12%{opacity:1;transform:translate(-40px,22px) rotate(28deg) scaleX(1)}
+    100%{opacity:0;transform:translate(-620px,340px) rotate(28deg) scaleX(.9)}
+  }
+
+  /* ============ المحتوى الرئيسي ============ */
+  .hero{
+    position:relative;z-index:2;
+    min-height:100dvh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+    padding:24px 22px;
+  }
 
   .eyebrow{
-    font-size:13px;letter-spacing:2px;color:#b0123f;
-    text-transform:uppercase;font-weight:500;margin-bottom:14px;
+    font-size:13px;
+    letter-spacing:6px;
+    color:#c8b8ff;
+    opacity:.85;
+    margin-bottom:26px;
+    font-weight:300;
+    animation:rise .9s ease .1s both;
   }
-  .name{
+
+  .title{
     font-family:'Aref Ruqaa',serif;
-    font-size:clamp(28px,6.5vw,44px);
-    line-height:1.6;
-    color:#a3123f;
-    margin-bottom:6px;
+    font-size:clamp(34px,8.5vw,68px);
+    line-height:1.55;
+    font-weight:700;
+    background:linear-gradient(180deg,#fff6d8 0%,#f2d68a 45%,#c9a14a 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 24px rgba(230,200,120,.35));
+    margin-bottom:14px;
+    animation:rise 1s ease .22s both;
   }
-  .name .hl{color:#c69b4a}
+
+  .subtitle{
+    font-family:'Amiri',serif;
+    font-style:italic;
+    font-size:clamp(16px,3.9vw,21px);
+    color:#d9d2f5;
+    opacity:.9;
+    line-height:1.9;
+    max-width:520px;
+    margin-bottom:8px;
+    animation:rise 1s ease .34s both;
+  }
 
   .divider{
-    display:flex;align-items:center;justify-content:center;gap:12px;
-    margin:18px 0 22px;color:#c69b4a;
+    display:flex;align-items:center;gap:14px;
+    color:#c9a14a;font-size:15px;
+    margin:26px 0 30px;
+    animation:rise 1s ease .44s both;
   }
   .divider::before,.divider::after{
-    content:"";height:1px;width:70px;
-    background:linear-gradient(90deg,transparent,#c69b4a,transparent);
+    content:"";width:60px;height:1px;
+    background:linear-gradient(90deg,transparent,#c9a14a,transparent);
   }
 
-  .lead{
-    font-size:clamp(16px,3.8vw,19px);
-    font-weight:500;
-    line-height:2;
-    color:#7a1436;
-    margin-bottom:18px;
-  }
-  .body{
-    font-size:clamp(15px,3.6vw,17px);
-    font-weight:300;
-    line-height:2.1;
-    color:#4d1a2b;
-    margin-bottom:16px;
-  }
-  .sign{
-    font-family:'Aref Ruqaa',serif;
-    font-size:clamp(20px,4.6vw,26px);
-    color:#a3123f;
-    margin-top:26px;
-    line-height:1.9;
-  }
-  .sig{
-    display:block;
-    font-family:'Tajawal',sans-serif;
-    font-size:14px;color:#9b7b52;margin-top:6px;
-  }
-
-  .love-btn{
-    margin-top:28px;
-    border:none;cursor:pointer;
+  .cta{
     font-family:'Tajawal',sans-serif;
     font-size:16px;font-weight:500;
-    color:#fff;
-    padding:14px 34px;
+    color:#f2d68a;
+    background:rgba(201,161,74,.06);
+    border:1px solid rgba(201,161,74,.55);
+    padding:15px 44px;
     border-radius:999px;
-    background:linear-gradient(135deg,#d81e53,#8c0f2c);
-    box-shadow:0 12px 26px rgba(180,20,60,.4);
-    transition:transform .25s ease, box-shadow .25s ease;
+    cursor:pointer;
+    letter-spacing:1px;
+    backdrop-filter:blur(6px);
+    transition:all .35s cubic-bezier(.2,.8,.2,1);
+    animation:rise 1s ease .54s both;
+    box-shadow:0 0 0 0 rgba(201,161,74,.4);
   }
-  .love-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 34px rgba(180,20,60,.5)}
-  .love-btn:active{transform:scale(.97)}
+  .cta:hover{
+    background:rgba(201,161,74,.16);
+    color:#fff6d8;
+    letter-spacing:2px;
+    box-shadow:0 0 32px rgba(201,161,74,.35);
+    transform:translateY(-2px);
+  }
+  .cta:active{transform:scale(.97)}
 
-  /* ظهور تدريجي للعناصر */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.in{opacity:1;transform:none}
+  .hint{
+    margin-top:26px;
+    font-size:13px;
+    color:#9d97c7;
+    opacity:.7;
+    letter-spacing:1px;
+    animation:rise 1s ease .64s both;
+  }
 
-  /* شرارات القلوب عند الضغط */
+  @keyframes rise{
+    from{opacity:0;transform:translateY(22px)}
+    to{opacity:1;transform:none}
+  }
+
+  /* ============ الرسالة المنبثقة ============ */
+  .overlay{
+    position:fixed;inset:0;z-index:20;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    background:rgba(4,6,20,.72);
+    backdrop-filter:blur(10px);
+    opacity:0;visibility:hidden;
+    transition:opacity .55s ease, visibility .55s;
+  }
+  .overlay.open{opacity:1;visibility:visible}
+
+  .letter{
+    position:relative;
+    width:min(620px,94vw);
+    max-height:88dvh;
+    overflow-y:auto;
+    padding:clamp(32px,6vw,54px) clamp(22px,5vw,50px) clamp(30px,5vw,44px);
+    text-align:center;
+    border-radius:6px;
+
+    background:
+      radial-gradient(circle at 50% 0%, #fffdf5 0%, transparent 55%),
+      linear-gradient(175deg,#fdf8ec 0%,#f7eed7 55%,#f1e4c6 100%);
+    color:#3a2610;
+
+    box-shadow:
+      0 40px 100px rgba(0,0,0,.7),
+      inset 0 0 0 1px rgba(201,161,74,.5),
+      inset 0 0 0 9px rgba(253,248,236,.7),
+      inset 0 0 0 10px rgba(201,161,74,.35);
+
+    transform:translateY(36px) scale(.94);
+    opacity:0;
+    transition:transform .65s cubic-bezier(.2,.85,.25,1), opacity .65s ease;
+    scrollbar-width:thin;
+    scrollbar-color:#c9a14a transparent;
+  }
+  .letter::-webkit-scrollbar{width:5px}
+  .letter::-webkit-scrollbar-thumb{background:#c9a14a;border-radius:10px}
+  .overlay.open .letter{transform:none;opacity:1}
+
+  .close{
+    position:absolute;top:14px;left:16px;
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1px solid rgba(150,110,40,.35);
+    background:transparent;
+    color:#8a6a2e;
+    font-size:18px;
+    line-height:1;
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .close:hover{background:#8a6a2e;color:#fdf8ec;transform:rotate(90deg)}
+
+  .letter-eyebrow{
+    font-size:12px;letter-spacing:5px;
+    color:#a4813a;margin-bottom:16px;
+    text-transform:uppercase;
+  }
+  .letter-title{
+    font-family:'Aref Ruqaa',serif;
+    font-size:clamp(26px,6vw,38px);
+    color:#8a2c4a;
+    line-height:1.6;
+    margin-bottom:6px;
+  }
+
+  .ornament{
+    color:#c9a14a;
+    font-size:18px;
+    letter-spacing:12px;
+    margin:14px 0 24px;
+  }
+
+  .letter p.body{
+    font-family:'Amiri',serif;
+    font-size:clamp(15px,3.7vw,18px);
+    line-height:2.15;
+    color:#4a3320;
+    margin-bottom:16px;
+    text-align:justify;
+    text-align-last:center;
+  }
+  .letter p.body em{color:#8a2c4a;font-style:italic}
+
+  .sign{
+    font-family:'Aref Ruqaa',serif;
+    font-size:clamp(19px,4.4vw,24px);
+    color:#8a2c4a;
+    margin-top:24px;
+    line-height:1.8;
+  }
+  .sign small{
+    display:block;
+    font-family:'Tajawal',sans-serif;
+    font-size:12.5px;
+    color:#a4813a;
+    letter-spacing:2px;
+    margin-top:8px;
+  }
+
+  .heart-btn{
+    margin-top:26px;
+    width:52px;height:52px;
+    border-radius:50%;
+    border:none;
+    background:linear-gradient(140deg,#c9385f,#7d1230);
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(160,20,60,.4);
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  }
+  .heart-btn:hover{transform:scale(1.1) rotate(-8deg);box-shadow:0 14px 32px rgba(160,20,60,.55)}
+  .heart-btn:active{transform:scale(.94)}
+
+  /* شرارات ذهبية */
   .spark{
-    position:fixed;pointer-events:none;z-index:99;color:#ff5c8a;
+    position:fixed;pointer-events:none;z-index:60;
+    color:#ffe9a8;
+    font-size:14px;
+    text-shadow:0 0 10px rgba(255,220,140,.9);
     transform:translate(-50%,-50%);
-    animation:sparkFly 1.15s ease-out forwards;
+    animation:sparkFly 1.2s ease-out forwards;
   }
   @keyframes sparkFly{
-    0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}
-    100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.3)}
+    0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}
+    100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.4)}
   }
 
   @media (max-width:420px){
-    .letter-card{padding:38px 22px 32px;max-height:88dvh}
+    .moon{top:6vh;left:6vw;width:88px}
+    .letter{padding-top:44px}
+    .letter p.body{text-align:center}
   }
 </style>
 </head>
 <body>
 
-<!-- قلوب الخلفية -->
-<div class="hearts-layer" id="heartsLayer"></div>
-
-<!-- ====== شاشة المغلف ====== -->
-<div class="scene" id="scene">
-  <div class="envelope" id="envelope">
-    <div class="env-back"></div>
-    <div class="env-letter"><span>💌</span></div>
-    <div class="env-front"></div>
-    <div class="env-flap"></div>
-    <div class="seal">❤</div>
+  <!-- السماء -->
+  <div class="sky" id="sky">
+    <div class="moon"></div>
   </div>
-  <p class="hint">اضغط على المغلف لفتح الرسالة 💌</p>
-</div>
 
-<!-- ====== بطاقة الرسالة ====== -->
-<div class="letter-card" id="letterCard">
+  <!-- المحتوى -->
+  <main class="hero">
+    <p class="eyebrow">✦ رحلة عادت إلى قلبها ✦</p>
 
-  <p class="eyebrow reveal">بمناسبة عودتكِ من السفر</p>
+    <h1 class="title">الحمد لله على سلامتكِ</h1>
+    <p class="subtitle">غابتِ عن العين أياماً… وعاد النور إلى سمائي</p>
 
-  <!-- ✏️ غيّر الاسم هنا -->
-  <h1 class="name reveal">أهلاً بعودتكِ يا <span class="hl">حبيبتي</span></h1>
+    <div class="divider">✦</div>
 
-  <div class="divider reveal"><span>❦</span></div>
+    <button class="cta" id="openBtn">افتحي الرسالة</button>
+    <p class="hint">رسالة صغيرة في سماءٍ كبيرة</p>
+  </main>
 
-  <p class="lead reveal">
-    الحمد لله على سلامتكِ…<br />
-    طالت الأيام بدونكِ، والآن عادت الروح إلى مكانها.
-  </p>
+  <!-- الرسالة -->
+  <div class="overlay" id="overlay">
+    <div class="letter">
+      <button class="close" id="closeBtn" aria-label="إغلاق">✕</button>
 
-  <p class="body reveal">
-    غبتِ عن عيني أياماً، فغاب عني كلُّ شيءٍ جميل. كنتُ أحسب الساعات وأحسب الأيام،
-    وأقول في نفسي: كل تأخيرة وفيها خيرة… وها هي الخيرة تعود إليّ.
-  </p>
+      <p class="letter-eyebrow">إلى حبيبتي</p>
+      <h2 class="letter-title">أهلاً بعودتكِ</h2>
+      <div class="ornament">❦ ✦ ❦</div>
 
-  <p class="body reveal">
-    اشتقتُ إليكِ أكثر مما تحتمل الكلمات، وأكثر مما تستطيع الحروف أن تكتب.
-    اشتقتُ لصوتكِ، ولضحكتكِ، ولتفاصيلكِ الصغيرة التي تجعل يومي أجمل.
-  </p>
+      <p class="body">
+        غبتِ عن العين أياماً، فغاب عن دنياي كلُّ شيءٍ جميل.
+        كنتُ أعدّ النجوم كلَّ ليلةٍ وأسألها عنكِ،
+        وأقول في نفسي: <em>كلُّ تأخيرةٍ وفيها خيرة</em>… وها هي الخيرة تعود إليّ.
+      </p>
 
-  <p class="body reveal">
-    أهلاً بكِ في بيتكِ، وفي حضني، وفي قلبي الذي لم يتوقف يوماً عن انتظاركِ.
-    عودٌة حميده وسفرٌ سعيد، وقلبٌ يعود إليكِ كلما ذهبتِ.
-  </p>
+      <p class="body">
+        كلُّ خطوةٍ في سفركِ كانت دعوةً من قلبي أن تعودي بسلام،
+        وكلُّ ثانيةٍ كانت شوقاً لا يهدأ.
+        والآن عدتِ… فعاد إلى السماءِ ضوؤها، وإلى قلبي نبضه.
+      </p>
 
-  <p class="sign reveal">
-    أحبّكِ ❤️
-    <span class="sig">— دائماً وأبداً</span>
-  </p>
+      <p class="body">
+        أهلاً بكِ في وطنكِ الصغير، في حضني، وفي القلبِ الذي لم يتوقف يوماً عن انتظاركِ.
+        لا سفرَ بعد اليوم إلا سفرٌ معكِ… وإلى عينيكِ.
+      </p>
 
-  <button class="love-btn reveal" id="loveBtn">اضغطي هنا ❤️</button>
-</div>
+      <p class="sign">
+        أحبّكِ ❤️
+        <small>— دائماً وأبداً</small>
+      </p>
+
+      <button class="heart-btn" id="heartBtn">❤</button>
+    </div>
+  </div>
 
 <script>
-  /* ================= قلوب الخلفية ================= */
-  const heartsLayer = document.getElementById('heartsLayer');
-  const emojis = ['❤️','💖','💕','💗','🌸','🤍'];
+  /* ============ نجوم الخلفية ============ */
+  const sky = document.getElementById('sky');
+  const starCount = window.innerWidth < 500 ? 90 : 150;
 
-  function spawnHeart(){
-    const h = document.createElement('span');
-    h.className = 'heart';
-    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    h.style.left = (Math.random() * 100) + '%';
-    h.style.fontSize = (12 + Math.random() * 22) + 'px';
-    h.style.animationDuration = (9 + Math.random() * 9) + 's';
-    h.style.animationDelay = (Math.random() * 3) + 's';
-    heartsLayer.appendChild(h);
-    setTimeout(() => h.remove(), 22000);
+  for (let i = 0; i < starCount; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.2 + 0.8;
+    s.style.width  = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top  = Math.random() * 100 + '%';
+    s.style.animationDuration = (2.5 + Math.random() * 4) + 's';
+    s.style.animationDelay    = (Math.random() * 5) + 's';
+    s.style.opacity = 0.3 + Math.random() * 0.7;
+    sky.appendChild(s);
   }
-  for (let i = 0; i < 12; i++) setTimeout(spawnHeart, i * 250);
-  setInterval(spawnHeart, 900);
 
-  /* ================= شرارات القلوب ================= */
-  function burst(x, y, count){
-    for (let i = 0; i < count; i++){
+  /* ============ الشهب ============ */
+  function shootingStar(){
+    const el = document.createElement('div');
+    el.className = 'shooting';
+    el.style.top  = (Math.random() * 45) + 'vh';
+    el.style.left = (55 + Math.random() * 40) + 'vw';
+    sky.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+  setTimeout(shootingStar, 2500);
+  setInterval(shootingStar, 6000 + Math.random() * 5000);
+
+  /* ============ فتح وإغلاق الرسالة ============ */
+  const overlay = document.getElementById('overlay');
+  const openBtn = document.getElementById('openBtn');
+  const closeBtn = document.getElementById('closeBtn');
+
+  openBtn.addEventListener('click', () => {
+    overlay.classList.add('open');
+    burst(window.innerWidth / 2, window.innerHeight / 2, 20);
+  });
+  closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+  /* ============ شرارات ذهبية ============ */
+  function burst(x, y, n){
+    const chars = ['✦','✧','⋆','★','✶'];
+    for (let i = 0; i < n; i++){
       const s = document.createElement('span');
       s.className = 'spark';
-      s.textContent = '❤';
+      s.textContent = chars[Math.floor(Math.random() * chars.length)];
       s.style.left = x + 'px';
       s.style.top  = y + 'px';
-      const angle = Math.random() * Math.PI * 2;
-      const dist  = 90 + Math.random() * 240;
-      s.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-      s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-      s.style.fontSize = (10 + Math.random() * 18) + 'px';
+      const a = Math.random() * Math.PI * 2;
+      const d = 90 + Math.random() * 260;
+      s.style.setProperty('--tx', Math.cos(a) * d + 'px');
+      s.style.setProperty('--ty', Math.sin(a) * d + 'px');
+      s.style.fontSize = (10 + Math.random() * 16) + 'px';
       document.body.appendChild(s);
-      setTimeout(() => s.remove(), 1250);
+      setTimeout(() => s.remove(), 1300);
     }
   }
 
-  /* ================= فتح المغلف ================= */
-  const envelope   = document.getElementById('envelope');
-  const scene      = document.getElementById('scene');
-  const letterCard = document.getElementById('letterCard');
-  let opened = false;
-
-  envelope.addEventListener('click', () => {
-    if (opened) return;
-    opened = true;
-
-    envelope.classList.add('open');
-    burst(window.innerWidth / 2, window.innerHeight / 2, 24);
-
-    setTimeout(() => {
-      scene.classList.add('hide');
-      letterCard.classList.add('show');
-
-      document.querySelectorAll('.reveal').forEach((el, i) => {
-        setTimeout(() => el.classList.add('in'), 250 + i * 230);
-      });
-    }, 950);
-  });
-
-  /* ================= زر الحب ================= */
-  document.getElementById('loveBtn').addEventListener('click', (e) => {
-    burst(e.clientX, e.clientY, 18);
-    const btn = e.currentTarget;
-    btn.textContent = 'وأنا أحبّكِ أكثر ❤️';
+  document.getElementById('heartBtn').addEventListener('click', e => {
+    burst(e.clientX, e.clientY, 22);
   });
 </script>
 </body>
-</html>
+ </html>
